@@ -1,0 +1,393 @@
+/* =========================================
+   Cosmic Image Gallery & Lightbox CSS
+   ========================================= */
+.gallery-body {
+    position: relative;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: #06060a;
+    color: white;
+}
+
+.gallery-header {
+    text-align: center;
+    margin: 120px 10px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.gallery-title img {
+    max-width: 100%;
+    height: auto;
+}
+
+.gallery-subtitle {
+    text-align: center;
+    font-family: 'Chakra Petch', sans-serif;
+    color: var(--secondary, #ffcc00);
+    font-size: 1.1rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(255, 204, 0, 0.45);
+    position: relative;
+    z-index: 10;
+}
+
+/* Category Filter Tabs */
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 50px;
+    position: relative;
+    z-index: 10;
+}
+
+.filter-btn {
+    cursor: pointer;
+    background: rgba(18, 18, 24, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.75);
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 30px;
+    letter-spacing: 1px;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.filter-btn:hover {
+    border-color: rgba(255, 255, 255, 0.4);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    border-color: var(--primary, #ff00aa);
+    color: white;
+    background: var(--primary, #ff00aa);
+    box-shadow: 0 0 20px rgba(255, 0, 170, 0.4);
+}
+
+/* Scroll Reveal CSS (Intersection Observer driven) */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateX(-150px) scale(0.9) rotate(-3deg);
+    transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+                transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+    will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+}
+
+/* Grid Layout */
+.gallery-grid-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+/* Image Card */
+.gallery-card {
+    position: relative;
+    height: 260px;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    background-color: #121218;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.gallery-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(8, 8, 12, 0.95) 0%, rgba(8, 8, 12, 0.4) 60%, transparent 100%);
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 24px;
+    box-sizing: border-box;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-card:hover {
+    border-color: var(--primary, #ff00aa);
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(255, 0, 170, 0.15), 0 10px 30px rgba(0, 0, 0, 0.7);
+}
+
+.gallery-card:hover img {
+    transform: scale(1.08);
+}
+
+.gallery-card:hover .gallery-card-overlay {
+    opacity: 1;
+}
+
+.gallery-card-tag {
+    align-self: flex-start;
+    background: rgba(255, 204, 0, 0.15);
+    border: 1px solid rgba(255, 204, 0, 0.4);
+    color: var(--secondary, #ffcc00);
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.gallery-card-overlay h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 4px 0;
+    text-transform: uppercase;
+}
+
+.gallery-card-overlay p {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+}
+
+/* Lightbox Modal overlay */
+.lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 8, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s ease-out;
+}
+
+.lightbox-content {
+    position: relative;
+    max-width: 90vw;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.lightbox-img-wrapper {
+    position: relative;
+    max-width: 100%;
+    max-height: 70vh;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+    display: flex;
+}
+
+.lightbox-content img {
+    max-width: 100%;
+    max-height: 70vh;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.lightbox-caption {
+    text-align: center;
+    margin-top: 20px;
+    max-width: 600px;
+}
+
+.lightbox-caption h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin: 0 0 6px 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.lightbox-caption p {
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, 0.7);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Nav arrows & Close button */
+.lightbox-close {
+    position: absolute;
+    top: -50px;
+    right: 0;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 32px;
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.lightbox-close:hover {
+    color: var(--primary, #ff00aa);
+    transform: scale(1.1);
+}
+
+.lightbox-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(18, 18, 26, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    z-index: 10000;
+}
+
+.lightbox-arrow:hover {
+    background: rgba(18, 18, 26, 0.95);
+    border-color: var(--primary, #ff00aa);
+    color: var(--primary, #ff00aa);
+}
+
+.lightbox-arrow.prev {
+    left: -80px;
+}
+
+.lightbox-arrow.next {
+    right: -80px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* =========================================
+   Mobile View Adaptations
+   ========================================= */
+@media screen and (max-width: 1023px) {
+    .lightbox-arrow.prev {
+        left: -40px;
+    }
+    .lightbox-arrow.next {
+        right: -40px;
+    }
+}
+
+@media screen and (max-width: 767px) {
+    .gallery-header {
+        margin: 100px 10px 10px;
+    }
+    
+    .gallery-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    .filter-tabs {
+        gap: 10px;
+        margin-bottom: 35px;
+    }
+
+    .filter-btn {
+        font-size: 11px;
+        padding: 8px 18px;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 15px;
+    }
+
+    .gallery-card {
+        height: 210px;
+    }
+
+    .gallery-card-overlay {
+        padding: 16px;
+    }
+
+    .gallery-card-overlay h3 {
+        font-size: 15px;
+    }
+
+    .gallery-card-overlay p {
+        font-size: 11px;
+    }
+
+    .lightbox-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+    .lightbox-arrow.prev {
+        left: 10px;
+    }
+
+    .lightbox-arrow.next {
+        right: 10px;
+    }
+
+    .lightbox-close {
+        top: -45px;
+        right: 10px;
+        font-size: 28px;
+    }
+
+    .lightbox-caption h2 {
+        font-size: 18px;
+    }
+
+    .lightbox-caption p {
+        font-size: 12px;
+    }
+}

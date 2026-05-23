@@ -1,0 +1,300 @@
+:root {
+    --bg-dark: #08080c;
+    --bg-nav: #0d0d12;
+    --bg-card: #121218;
+    --bg-btn-solid: #ff00aa;
+
+    --primary: #ff00aa;
+    --primary-dim: rgba(255, 0, 170, 0.72);
+    --primary-glow: rgba(255, 0, 170, 0.88);
+    --primary-b9: rgba(255, 0, 170, 0.72);
+    --primary-0f: rgba(255, 0, 170, 0.15);
+
+    --secondary: #ffcc00;
+    --secondary-dim: rgba(255, 204, 0, 0.84);
+    --secondary-glow: rgba(255, 204, 0, 0.76);
+    --secondary-solid: rgb(255, 204, 0);
+
+    --accent: #ff99e6;
+    --glow-subtle: rgba(255, 204, 0, 0.25);
+    --glow-strong: rgba(255, 204, 0, 0.55);
+
+    --border-dim: rgba(255, 204, 0, 0.45);
+    --text-input: #fffbe6;
+    --text-light: #fffdf0;
+    --text-muted: rgba(255, 255, 255, 0.5);
+}
+
+.title {
+    text-align: center;
+    margin: 100px 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardcontainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8rem 2rem;
+    justify-items: center;
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    margin-top: 40px;
+    padding: 20px 20px 100px;
+}
+
+.card {
+    width: 22rem;
+    height: 25rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: transform 2s ease, zoom 2s ease;
+}
+
+.card>div {
+    width: calc(100% - 2rem);
+    background-color: rgba(18, 18, 24, 0.95);
+    padding: 1.5rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+    color: var(--text-light);
+    text-align: center;
+    position: absolute;
+    bottom: -12rem;
+    left: 0;
+    right: 0;
+    margin-inline: auto;
+    opacity: 0;
+    transition: opacity 1s, bottom .4s;
+}
+
+/* Card hover scaling and animation */
+.card:hover img {
+    transform: scale(1.01);
+    zoom: 1.1;
+}
+
+.card:hover>div {
+    animation: showdata 1s forwards;
+    opacity: 1;
+    transition: opacity 0.3s;
+}
+
+.card:hover {
+    animation: remove-overflow 2s forwards;
+}
+
+.card:not(:hover)>div {
+    animation: remove-data 1s forwards;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.card:not(:hover) {
+    animation: show-overflow 2s forwards;
+}
+
+/* Card inner text styles */
+.card>div h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.25rem;
+    color: var(--accent);
+}
+
+.card>div h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    color: var(--text-muted);
+}
+
+.card>div p {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: var(--text-light);
+}
+
+.btn-details {
+    display: inline-block;
+    cursor: pointer;
+    outline: none;
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 15px;
+    padding: 8px 20px;
+    border: 2px solid var(--secondary);
+    border-radius: 30px;
+    background: transparent;
+    transition: all 0.3s ease;
+    box-shadow: none;
+    letter-spacing: 0.5px;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.btn-details:hover {
+    color: black;
+    background: var(--secondary-solid);
+    box-shadow: none;
+}
+
+/* Keyframes matching the landscape responsive card effect */
+@keyframes remove-overflow {
+    to {
+        overflow: initial;
+    }
+}
+
+@keyframes show-overflow {
+    0% {
+        overflow: initial;
+    }
+
+    50% {
+        overflow: initial;
+    }
+
+    100% {
+        overflow: hidden;
+    }
+}
+
+@keyframes showdata {
+    50% {
+        transform: translateY(-11rem);
+    }
+
+    100% {
+        transform: translateY(-5rem);
+    }
+}
+
+@keyframes remove-data {
+    0% {
+        transform: translateY(-8rem);
+    }
+
+    50% {
+        transform: translateY(-11rem);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+.title img {
+    max-width: 100%;
+    height: auto;
+}
+
+@media screen and (max-width: 960px) {
+    .title {
+        margin: 60px 10px;
+    }
+
+    .cardcontainer {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        max-width: 450px;
+        padding-bottom: 50px;
+    }
+
+    /* Make the card static and stack content vertically on mobile to eliminate overlap */
+    .card {
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        background-color: rgba(18, 18, 24, 0.95);
+        border: 1px solid var(--primary);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+        overflow: visible !important;
+        border-radius: 20px;
+        animation: none !important;
+    }
+
+    .card img {
+        height: 18rem;
+        border-radius: 20px 20px 0 0;
+        transition: none !important;
+        transform: none !important;
+        zoom: 1 !important;
+    }
+
+    .card>div {
+        position: relative !important;
+        width: 100% !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        opacity: 1 !important;
+        background-color: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 1.5rem 1.25rem !important;
+        transform: none !important;
+        animation: none !important;
+        text-align: left !important;
+    }
+
+    .card:hover {
+        animation: none !important;
+        transform: translateY(-5px);
+        transition: transform 0.3s ease;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .card:hover img {
+        transform: none !important;
+        zoom: 1 !important;
+    }
+
+    .card:hover>div {
+        animation: none !important;
+    }
+
+    .card:not(:hover) {
+        animation: none !important;
+    }
+
+    .card:not(:hover)>div {
+        animation: none !important;
+        opacity: 1 !important;
+    }
+
+    .card>div h2 {
+        font-size: 1.25rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .card>div h3 {
+        font-size: 0.85rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .card>div p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    .btn-details {
+        margin-top: 15px;
+        display: inline-block;
+        width: auto;
+    }
+}

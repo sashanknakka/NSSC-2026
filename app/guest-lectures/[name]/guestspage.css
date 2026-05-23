@@ -1,0 +1,391 @@
+.details-page-wrapper {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Speaker Not Found styling */
+.not-found-container {
+    margin-top: 150px;
+    color: white;
+    text-align: center;
+}
+
+.not-found-title {
+    font-family: "Chakra Petch", sans-serif;
+    font-size: 2rem;
+    color: var(--accent);
+}
+
+.not-found-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: var(--primary);
+    text-decoration: underline;
+}
+
+/* Main Details Container styling */
+.details-container {
+    max-width: 1100px;
+    margin: 120px auto 50px;
+    padding: 3rem;
+    background-color: rgba(18, 18, 24, 0.95);
+    border: 2px solid var(--primary);
+    border-radius: 30px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+    color: white;
+    font-family: "Inter", sans-serif;
+    position: relative;
+    height: 720px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Concentric orbital track background */
+.orbital-track-bg {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 2px dashed rgba(255, 0, 170, 0.15);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.orbital-track-bg::before {
+    content: "";
+    position: absolute;
+    width: 440px;
+    height: 440px;
+    border: 1px dashed rgba(255, 204, 0, 0.12);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Center core speaker image */
+.center-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 260px;
+    height: 260px;
+    z-index: 10;
+}
+
+.details-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--secondary);
+    box-shadow: 0 0 30px rgba(255, 204, 0, 0.35);
+    position: relative;
+    z-index: 12;
+}
+
+/* pulsing glowing rings */
+.core-glow-ring {
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.ring-primary {
+    border-color: rgba(255, 0, 170, 0.4);
+    animation: pulse-ring 4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.ring-secondary {
+    border-color: rgba(255, 204, 0, 0.3);
+    top: -30px;
+    left: -30px;
+    right: -30px;
+    bottom: -30px;
+    animation: pulse-ring 4s cubic-bezier(0.215, 0.61, 0.355, 1) infinite 2s;
+}
+
+@keyframes pulse-ring {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.15);
+        opacity: 0;
+    }
+}
+
+/* Orbit node layouts */
+.details-orbit-node {
+    position: absolute;
+    z-index: 15;
+    background: rgba(10, 10, 15, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    border-radius: 16px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-sizing: border-box;
+}
+
+.details-orbit-node:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(255, 0, 170, 0.2);
+}
+
+/* Node Positions & Connectors */
+.node-identity {
+    top: 6%;
+    left: 4%;
+    width: 340px;
+    text-align: right;
+}
+
+.node-bio {
+    bottom: 12%;
+    left: 4%;
+    width: 340px;
+    text-align: right;
+}
+
+.node-topic {
+    top: 6%;
+    right: 4%;
+    width: 340px;
+    text-align: left;
+}
+
+.node-institution {
+    top: 47%;
+    right: 2%;
+    transform: translateY(-50%);
+    width: 300px;
+    text-align: left;
+}
+
+.node-schedule {
+    bottom: 12%;
+    right: 4%;
+    width: 340px;
+    text-align: left;
+}
+
+/* Projector pointer lines to the center core speaker circle */
+.details-orbit-node::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 45px;
+    height: 1px;
+    background: linear-gradient(to right, var(--secondary), transparent);
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Connectors for left-aligned text nodes (they project to the right) */
+.node-identity::after,
+.node-bio::after {
+    right: -45px;
+    background: linear-gradient(to right, var(--secondary), transparent);
+}
+
+/* Connectors for right-aligned text nodes (they project to the left) */
+.node-topic::after,
+.node-schedule::after,
+.node-institution::after {
+    left: -45px;
+    background: linear-gradient(to left, var(--secondary), transparent);
+}
+
+/* Node Elements style details */
+.details-tag {
+    background-color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: white;
+    letter-spacing: 0.5px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.details-name {
+    font-size: 1.6rem;
+    font-family: "Chakra Petch", sans-serif;
+    color: var(--accent);
+    line-height: 1.2;
+    margin-top: 5px;
+    margin-bottom: 4px;
+}
+
+.details-role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+    margin-bottom: 0px;
+}
+
+.details-bio {
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-light);
+    margin-top: 6px;
+    margin-bottom: 0px;
+}
+
+.stats-label {
+    color: var(--secondary);
+    display: block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    font-family: "Chakra Petch", sans-serif;
+}
+
+.stats-value {
+    font-size: 0.85rem;
+    color: white;
+    display: block;
+    line-height: 1.4;
+}
+
+.venue-accent {
+    color: var(--accent);
+    font-weight: 600;
+    display: block;
+    margin-top: 4px;
+    font-size: 0.85rem;
+}
+
+/* Back Button Positioning at bottom center */
+.back-btn-container {
+    position: absolute;
+    bottom: 3%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+}
+
+.back-btn {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 30px;
+    border: 2px solid var(--secondary);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    font-family: "Chakra Petch", sans-serif;
+    letter-spacing: 0.5px;
+    background: rgba(10, 10, 15, 0.6);
+}
+
+.back-btn:hover {
+    color: black;
+    background-color: var(--secondary);
+    box-shadow: 0 0 15px var(--secondary-glow);
+}
+
+/* =========================================
+   Tablet/Mobile Layout (Graceful Collapse)
+   ========================================= */
+@media screen and (max-width: 1023px) {
+    .details-container {
+        height: auto;
+        padding: 2rem 1.5rem;
+        margin: 100px 15px 40px;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .orbital-track-bg {
+        display: none;
+    }
+
+    .center-core {
+        position: relative;
+        top: 0;
+        left: 0;
+        transform: none;
+        width: 220px;
+        height: 220px;
+        margin-bottom: 1rem;
+    }
+
+    .details-image {
+        border-width: 3px;
+    }
+
+    /* Stack orbit nodes vertically */
+    .details-orbit-node {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        text-align: left !important;
+        margin-bottom: 0px !important;
+        background: rgba(22, 22, 30, 0.95);
+        border: 1px solid rgba(255, 204, 0, 0.15);
+    }
+
+    .details-orbit-node::after {
+        display: none !important; /* Turn off connectors on mobile */
+    }
+
+    .node-identity {
+        order: 1;
+    }
+    
+    .node-bio {
+        order: 2;
+    }
+
+    .node-topic {
+        order: 3;
+    }
+
+    .node-institution {
+        order: 4;
+    }
+
+    .node-schedule {
+        order: 5;
+    }
+
+    .back-btn-container {
+        position: relative;
+        bottom: 0;
+        left: 0;
+        transform: none;
+        margin-top: 1rem;
+        order: 6;
+    }
+}

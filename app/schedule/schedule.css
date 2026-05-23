@@ -1,0 +1,467 @@
+/* =========================================
+   Event Schedule Styling
+   ========================================= */
+
+.schedule-header {
+    text-align: center;
+    margin: 100px 10px 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.schedule-title img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Day Selector Buttons */
+.sc-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    position: relative;
+    z-index: 100;
+}
+
+.sc-btn button {
+    cursor: pointer;
+    background: rgba(18, 18, 24, 0.7);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 2px solid var(--secondary);
+    color: white;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 10px 28px;
+    border-radius: 30px;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 10px rgba(255, 204, 0, 0.15);
+}
+
+.sc-btn button:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(255, 0, 170, 0.35);
+    transform: translateY(-2px);
+}
+
+.sc-btn button.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+    box-shadow: 0 0 20px rgba(255, 0, 170, 0.5), inset 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+/* Main Radial Canvas Wrapper Container */
+.schedule-container {
+    position: relative;
+    max-width: 1100px;
+    width: calc(100% - 30px);
+    aspect-ratio: 1100 / 900;
+    height: auto;
+    margin: 0 auto;
+    padding: 3rem;
+    
+    
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Day Panel Transitions */
+.schedule-bg0,
+.schedule-bg1,
+.schedule-bg2 {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.96);
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    z-index: 10;
+    
+}
+
+.schedule-bg0.active,
+.schedule-bg1.active,
+.schedule-bg2.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+    z-index: 20;
+}
+
+/* Central Day Card Core */
+.day-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    z-index: 30;
+}
+
+.day {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: rgba(18, 18, 24, 0.95);
+    border: 3px solid var(--secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--secondary);
+    box-shadow: 0 0 35px rgba(255, 204, 0, 0.4);
+    z-index: 35;
+    letter-spacing: 1px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.day-card:hover .day {
+    border-color: var(--primary);
+    box-shadow: 0 0 50px rgba(255, 0, 170, 0.6);
+    color: var(--primary);
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* space rings ripple animation when the active day panel is hovered */
+.schedule-bg0:hover .sring-1,
+.schedule-bg1:hover .sring-1,
+.schedule-bg2:hover .sring-1 {
+    border-color: rgba(255, 0, 170, 0.75);
+    animation: ring-ripple 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite;
+}
+
+.schedule-bg0:hover .sring-2,
+.schedule-bg1:hover .sring-2,
+.schedule-bg2:hover .sring-2 {
+    border-color: rgba(255, 204, 0, 0.65);
+    animation: ring-ripple 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite 0.4s;
+}
+
+.schedule-bg0:hover .sring-3,
+.schedule-bg1:hover .sring-3,
+.schedule-bg2:hover .sring-3 {
+    border-color: rgba(255, 0, 170, 0.55);
+    animation: ring-ripple 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite 0.8s;
+}
+
+.schedule-bg0:hover .sring-4,
+.schedule-bg1:hover .sring-4,
+.schedule-bg2:hover .sring-4 {
+    border-color: rgba(255, 204, 0, 0.45);
+    animation: ring-ripple 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) infinite 1.2s;
+}
+
+@keyframes ring-ripple {
+    0% {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.35);
+        opacity: 0;
+    }
+}
+
+/* pulsing concentric space rings */
+.sring-1, .sring-2, .sring-3, .sring-4 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 3px dashed transparent;
+    pointer-events: none;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+}
+
+.sring-1 {
+    width: 330px;
+    height: 330px;
+    border-color: rgb(255, 0, 170);
+    z-index: 5;
+}
+
+.sring-2 {
+    width: 480px;
+    height: 480px;
+    border-color: rgba(255, 204, 0,1);
+    z-index: 4;
+}
+
+.sring-3 {
+    width: 630px;
+    height: 630px;
+    border-color: rgba(255, 0, 170,1);
+    z-index: 3;
+}
+
+.sring-4 {
+    width: 780px;
+    height: 780px;
+    border-color: rgba(255, 204, 0,1);
+    z-index: 2;
+}
+
+.orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform-origin: center center;
+    animation: orbit var(--orbit-duration) linear infinite;
+}
+
+.orbit-1 {
+    --orbit-radius: 240px;
+    --orbit-duration: 16s;
+}
+
+.orbit-2 {
+    --orbit-radius: 280px;
+    --orbit-duration: 18s;
+    animation-direction: reverse;
+}
+
+.orbit-3 {
+    --orbit-radius: 320px;
+    --orbit-duration: 22s;
+}
+
+.orbit-4 {
+    --orbit-radius: 360px;
+    --orbit-duration: 24s;
+    animation-direction: reverse;
+}
+
+.orbit .event-node-wrapper {
+    position: absolute;
+    top: 0;
+    left: var(--orbit-radius);
+    transform: translate(-50%, -50%);
+    transform-origin: center center;
+    animation: counterOrbit var(--orbit-duration) linear infinite;
+    will-change: transform;
+    width: 240px;
+    height: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.orbit-2 .event-node-wrapper,
+.orbit-4 .event-node-wrapper {
+    animation-direction: reverse;
+}
+
+@keyframes orbit {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes counterOrbit {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+.schedule-container:hover .orbit,
+.schedule-container:hover .event-node-wrapper {
+    animation-play-state: paused;
+}
+
+/* Event Orbit Nodes */
+.event-node {
+    background: rgba(18, 18, 24, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 204, 0, 0.25);
+    border-radius: 14px;
+    padding: 12px 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    width: 240px;
+    transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+    box-sizing: border-box;
+    z-index: 40;
+}
+
+.event-node:hover {
+    border-color: var(--primary);
+    transform: scale(1.04);
+    box-shadow: 0 12px 26px rgba(255, 0, 170, 0.25);
+}
+
+/* Angular Distribution */
+.event-1 {
+    text-align: right;
+}
+
+.event-2 {
+    text-align: left;
+}
+
+.event-3 {
+    text-align: right;
+}
+
+.event-4 {
+    text-align: left;
+}
+
+/* Node pointer lines to the orbit tracks */
+.event-node::after {
+    display: none;
+}
+
+/* Typography styles in schedule nodes */
+.event-node h3 {
+    font-family: 'Chakra Petch', sans-serif;
+    color: var(--secondary);
+    font-size: 12px;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.event-node h2 {
+    font-family: 'Chakra Petch', sans-serif;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+}
+
+.event-node:hover h2 {
+    color: var(--accent);
+}
+
+/* =========================================
+   Tablet/Mobile Layout (Flight Timeline)
+   ========================================= */
+@media screen and (max-width: 1023px) {
+    .schedule-container {
+        height: auto !important;
+        aspect-ratio: auto !important;
+        padding: 2rem 1.5rem;
+        margin: 0 15px;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .schedule-header {
+        margin: 80px 10px 20px;
+    }
+
+    .sc-btn {
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .sc-btn button {
+        padding: 8px 18px;
+        font-size: 12px;
+    }
+
+    /* Collapse layers back to normal streams */
+    .schedule-bg0,
+    .schedule-bg1,
+    .schedule-bg2 {
+        position: relative !important;
+        height: auto !important;
+        opacity: 0 !important;
+        display: none !important;
+        transform: none !important;
+        padding-left: 20px;
+        border-left: 2px solid rgba(255, 204, 0, 0.3); /* trajectory flight line */
+        box-sizing: border-box;
+    }
+
+    .schedule-bg0.active,
+    .schedule-bg1.active,
+    .schedule-bg2.active {
+        opacity: 1 !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+
+    .day-card {
+        display: none !important; /* Hide central orbits on mobile */
+    }
+
+    .orbit {
+        position: static !important;
+        width: auto !important;
+        height: auto !important;
+        animation: none !important;
+    }
+
+    .orbit .event-node-wrapper {
+        position: static !important;
+        transform: none !important;
+        animation: none !important;
+        width: 100% !important;
+        height: auto !important;
+        display: block !important;
+    }
+
+    .event-node {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+        width: 100% !important;
+        text-align: left !important;
+        margin-bottom: 0 !important;
+        background: rgba(22, 22, 30, 0.95);
+        border: 1px solid rgba(255, 204, 0, 0.15);
+    }
+
+    .event-node::after {
+        display: none !important; /* disable pointer lines */
+    }
+
+    .event-node::before {
+        content: "";
+        position: absolute;
+        left: -27px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background-color: var(--secondary);
+        border: 2px solid #08080c;
+        box-shadow: 0 0 10px var(--secondary);
+    }
+}

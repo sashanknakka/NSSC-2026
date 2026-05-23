@@ -23,4 +23,24 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  cursor: url('/Assets/cursor-small.png?v=2') 0 0, auto;
+}
+
+/* Custom Pointer Cursors */
+a, button, [role="button"], input[type="submit"], input[type="button"], .galaxy-btn, .card, .hamburger, .contact-btn {
+  cursor: url('/Assets/pointer-small.png?v=2') 0 0, pointer !important;
+}
+
+/* Modern Cross-Browser Scroll Reveal transition (Intersection Observer driven) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateX(-150px) scale(0.9) rotate(-3deg);
+  transition: opacity 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), 
+              transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1);
+  will-change: transform, opacity;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateX(0) scale(1) rotate(0deg);
 }

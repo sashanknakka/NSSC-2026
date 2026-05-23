@@ -1,0 +1,426 @@
+/* =========================================
+   Space-Themed Registration Page Styles
+   ========================================= */
+.register-wrapper {
+    min-height: 100vh;
+    position: relative;
+    padding-bottom: 80px;
+    font-family: 'Inter', sans-serif;
+    color: #ffffff;
+}
+
+.register-container {
+    max-width: 800px;
+    margin: 120px auto 40px;
+    padding: 3rem;
+    background: rgba(10, 10, 15, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 2px solid var(--primary);
+    border-radius: 24px;
+    box-sizing: border-box;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+    position: relative;
+    overflow: hidden;
+}
+
+.register-title-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.register-title-container h1 {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.register-title-container p {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+/* Auth Toggle (Tabs) */
+.auth-toggle {
+    display: flex;
+    justify-content: center;
+    background-color: var(--primary-0f);
+    border: 2px solid var(--border-dim);
+    border-radius: 30px;
+    padding: 4px;
+    margin-bottom: 2.5rem;
+    max-width: 320px;
+    margin-inline: auto;
+}
+
+.toggle-btn {
+    flex: 1;
+    height: 38px;
+    background: transparent;
+    border: none;
+    border-radius: 25px;
+    color: var(--text-input);
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.toggle-btn.active {
+    background-color: var(--bg-btn-solid);
+    color: #ffffff;
+    border: 1px solid var(--secondary);
+}
+
+.toggle-btn:hover:not(.active) {
+    color: #ffffff;
+    background-color: rgba(255, 0, 170, 0.1);
+}
+
+/* Form Sections */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.form-group-full {
+    grid-column: span 2;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    margin-bottom: 0.5rem;
+}
+
+.form-group label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-input);
+    margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    height: 46px;
+    background-color: var(--primary-0f);
+    border: 2px solid var(--border-dim);
+    border-top-right-radius: 2px;
+    border-bottom-right-radius: 12px;
+    border-top-left-radius: 12px;
+    border-bottom-left-radius: 2px;
+    padding: 0 15px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+    color: #ffffff;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.form-group select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff00aa'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 24px;
+}
+
+.form-group select option {
+    background-color: var(--bg-card);
+    color: #ffffff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    outline: none;
+    background-color: rgba(255, 0, 170, 0.08);
+}
+
+/* Error Styling */
+.form-group .error-msg {
+    color: #ff3366;
+    font-size: 0.75rem;
+    margin-top: 0.35rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+}
+
+.form-group.has-error input,
+.form-group.has-error select {
+    border-color: #ff3366;
+    background-color: rgba(255, 51, 102, 0.05);
+}
+
+/* Register Button */
+.submit-btn-container {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.register-btn {
+    width: 100%;
+    max-width: 320px;
+    height: 50px;
+    background-color: var(--bg-btn-solid);
+    border: 2px solid var(--secondary);
+    border-top-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    border-top-right-radius: 2px;
+    border-bottom-left-radius: 2px;
+    color: #ffffff;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: none;
+}
+
+.register-btn:hover {
+    background-color: var(--secondary-solid);
+    color: #000000;
+    transform: translateY(-2px);
+}
+
+.register-btn:active {
+    transform: translateY(0);
+}
+
+/* Ticket/Pass Styling upon Success */
+.ticket-wrapper {
+    text-align: center;
+    padding: 1rem 0;
+    animation: scale-up 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.ticket {
+    background: linear-gradient(135deg, #241900 0%, #08080c 100%);
+    border: 2px dashed var(--primary);
+    border-radius: 20px;
+    padding: 2.5rem;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+}
+
+/* Cutout effect for ticket edges */
+.ticket::before,
+.ticket::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: rgba(10, 10, 15, 1);
+    border-radius: 50%;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 2px solid var(--primary);
+    z-index: 10;
+}
+
+.ticket::before {
+    left: -17px;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.ticket::after {
+    right: -17px;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    transform: translateY(-50%) rotate(45deg);
+}
+
+.ticket-header {
+    margin-bottom: 2rem;
+}
+
+.ticket-logo {
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.ticket-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    background-color: var(--primary);
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    border-radius: 20px;
+    margin-top: 0.5rem;
+}
+
+.ticket-body {
+    border-top: 1px dashed rgba(255, 0, 170, 0.3);
+    border-bottom: 1px dashed rgba(255, 0, 170, 0.3);
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.ticket-id-container {
+    background-color: rgba(255, 0, 170, 0.08);
+    border: 1px solid var(--primary);
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-family: 'Chakra Petch', sans-serif;
+}
+
+.ticket-id-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.ticket-id-val {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: 1px;
+    margin-top: 0.25rem;
+}
+
+.ticket-detail-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    text-align: left;
+    gap: 1rem;
+}
+
+.ticket-detail-row.full {
+    grid-template-columns: 1fr;
+}
+
+.ticket-detail-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.ticket-detail-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.ticket-detail-val {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    margin-top: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ticket-footer {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-family: 'Chakra Petch', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.ticket-actions {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.ticket-btn {
+    padding: 10px 24px;
+    border-radius: 30px;
+    font-family: 'Chakra Petch', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ticket-btn-primary {
+    background-color: var(--bg-btn-solid);
+    border: 2px solid var(--secondary);
+    color: #ffffff;
+}
+
+.ticket-btn-primary:hover {
+    background-color: var(--secondary-solid);
+    color: #000000;
+}
+
+.ticket-btn-secondary {
+    background-color: transparent;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+}
+
+.ticket-btn-secondary:hover {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+@keyframes scale-up {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Responsive Grid */
+@media screen and (max-width: 768px) {
+    .register-container {
+        margin: 100px 15px 40px;
+        padding: 2rem;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .form-group-full {
+        grid-column: span 1;
+    }
+
+    .ticket::before,
+    .ticket::after {
+        display: none;
+        /* Hide cutouts on very small width to prevent layout bugs */
+    }
+}

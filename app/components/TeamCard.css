@@ -1,0 +1,145 @@
+/* =========================================
+   Cards Styling & Animation
+   ========================================= */
+.team-card {
+    width: 15rem;
+    height: 20rem;
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+.team-inner-card {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    background-color: var(--bg-card, #121218);
+    border: 3px solid var(--secondary, #ffcc00);
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    box-sizing: border-box;
+    transition: all 0.5s ease;
+    transform-style: preserve-3d;
+}
+
+.team-card:hover .team-inner-card {
+    transform: translateY(-20px);
+    background: var(--bg-card-hover, #161622);
+}
+
+.team-img {
+    position: absolute;
+    bottom: 50%;
+    width: 10rem;
+    height: 10rem;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background-size: 220%;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: var(--accent, #ff99e6);
+    box-shadow: none;
+    transition: transform 0.3s ease-out;
+}
+
+.team-card:hover .team-img {
+    transform: translateZ(80px) translateY(-15px);
+    box-shadow: 0 40px 25px -10px rgba(0, 0, 0, 0.8);
+}
+
+.team-img::before,
+.team-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 6px solid var(--accent, #ff99e6);
+    box-sizing: border-box;
+    opacity: 0;
+    z-index: -1;
+}
+
+.team-card:hover .team-img::before {
+    animation: ripple 1.5s ease-out infinite;
+}
+
+.team-card:hover .team-img::after {
+    animation: ripple 1.5s ease-out infinite 0.75s;
+}
+
+.team-inner-card h3 {
+    margin-top: 11rem;
+    color: white;
+    font-family: 'Chakra Petch', 'Inter', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+.team-inner-card p {
+    color: var(--primary, #ff00aa);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 0;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+.team-social-links {
+    position: absolute;
+    bottom: 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    width: 100%;
+    padding: 5px 0;
+    background-color: var(--secondary, #ffcc00);
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.4s ease-in-out;
+    pointer-events: none;
+}
+
+.team-card:hover .team-social-links {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.team-social-links a i {
+    font-size: 15px;
+    color: var(--bg-card, #121218);
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.team-social-links a:hover i {
+    transform: translateY(-4px) scale(1.1);
+    color: white;
+}
+
+@keyframes ripple {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1.6);
+        opacity: 0;
+    }
+}

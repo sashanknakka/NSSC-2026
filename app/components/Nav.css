@@ -1,0 +1,260 @@
+:root {
+    --bg-dark: #08080c;
+    --bg-nav: #0d0d12;
+    --bg-card: #121218;
+    --bg-btn-solid: #ff00aa;
+    
+    --primary: #ff00aa;
+    --primary-dim: rgba(255, 0, 170, 0.72);
+    --primary-glow: rgba(255, 0, 170, 0.88);
+    --primary-b9: rgba(255, 0, 170, 0.72);
+    --primary-0f: rgba(255, 0, 170, 0.15);
+    
+    --secondary: #ffcc00;
+    --secondary-dim: rgba(255, 204, 0, 0.84);
+    --secondary-glow: rgba(255, 204, 0, 0.76);
+    --secondary-solid: rgb(255, 204, 0);
+    
+    --accent: #ff99e6;
+    --glow-subtle: rgba(255, 204, 0, 0.25);
+    --glow-strong: rgba(255, 204, 0, 0.55);
+    
+    --border-dim: rgba(255, 204, 0, 0.45);
+    --text-input: #fffbe6;
+    --text-light: #fffdf0;
+    --text-muted: rgba(255, 255, 255, 0.5);
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--bg-nav);
+    border-bottom: 2px solid var(--primary);
+    border-bottom-left-radius: 35px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 0 15px var(--primary-dim), inset 0 0 10px var(--glow-subtle);
+    padding: 8px 10px 8px 30px;
+    height: 75px;
+    position: sticky;
+    top: 0px;
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Sliding Logos */
+.logo-wrapper {
+    height: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    width: 220px;
+}
+
+.logolist {
+    list-style: none;
+    margin-top: 160px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    animation: scrolling-logo 12s infinite;
+}
+
+.logo {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.logo img {
+    height: 40px;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+.isro-logo {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.isro-text {
+    color: white;
+    font-size: 9px;
+    line-height: 1.2;
+    text-align: left;
+}
+
+@keyframes scrolling-logo {
+
+    0%,
+    20% {
+        transform: translateY(-0px);
+    }
+
+    25%,
+    45% {
+        transform: translateY(-50px);
+    }
+
+    50%,
+    70% {
+        transform: translateY(-100px);
+    }
+
+    75%,
+    95% {
+        transform: translateY(-150px);
+    }
+
+    100% {
+        transform: translateY(-200px);
+    }
+}
+
+/* Right Side Links */
+.nav-right {
+    display: flex;
+    align-items: center;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.nav-links li {
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.nav-links li a {
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 15px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 8px var(--primary-glow);
+}
+
+#contact a {
+    color: var(--accent);
+}
+
+.nav-links li a::after {
+    position: absolute;
+    content: " ";
+    width: 0%;
+    left: 0;
+    bottom: -10px;
+    height: 3px;
+    background-color: var(--accent);
+    transition: all 0.5s ease;
+}
+
+.nav-links li a:hover::after {
+    width: 100%;
+}
+
+.nav-links li:not(:last-child)::after {
+    content: "";
+    height: 12px;
+    width: 1px;
+    background-color: var(--text-muted);
+}
+
+/* Register Button */
+.btn-register {
+    text-decoration: none;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-left: 15px;
+    padding: 8px 20px;
+    border: 2px solid var(--secondary);
+    border-radius: 30px;
+    background: transparent;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--secondary-dim), inset 0 0 5px var(--glow-subtle);
+    letter-spacing: 0.5px;
+}
+
+.btn-register:hover {
+    color: black;
+    background: var(--secondary-solid);
+    box-shadow: 0 0 15px var(--secondary-glow), inset 0 0 10px var(--glow-strong);
+}
+
+/* Hide hamburger icon on big screens */
+.hamburger {
+    display: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    margin-right: 15px;
+}
+
+
+/* When screen is smaller than 900px, apply these rules */
+@media screen and (max-width: 900px) {
+
+    .logo-wrapper {
+        width: 200px;
+    }
+
+    .hamburger {
+        display: block;
+    }
+
+    .btn-register {
+        display: none;
+    }
+
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 70px;
+        right: 20px;
+        background-color: var(--bg-nav);
+        border: 2px solid var(--primary);
+        border-radius: 15px;
+        width: 150px;
+        padding: 10px 0;
+        box-shadow: 0 0 15px rgba(255, 0, 170, 0.605), inset 0 0 10px var(--glow-subtle);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        justify-content: center;
+        padding: 12px 0;
+    }
+
+    .nav-links li:not(:last-child)::after {
+        display: none;
+    }
+}
